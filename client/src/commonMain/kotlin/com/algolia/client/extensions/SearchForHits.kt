@@ -91,6 +91,7 @@ public fun SearchForHits.Companion.from(
     enableReRanking = searchParamsObject.enableReRanking,
     reRankingApplyFilter = searchParamsObject.reRankingApplyFilter,
     allowReRankingOnPersonalization = searchParamsObject.allowReRankingOnPersonalization,
+    disableNeuralSearch = searchParamsObject.disableNeuralSearch,
     indexName = indexName,
     type = SearchTypeDefault.Default,
   )

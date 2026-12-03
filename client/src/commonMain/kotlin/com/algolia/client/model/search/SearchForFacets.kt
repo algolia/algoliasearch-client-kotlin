@@ -256,6 +256,7 @@ import kotlinx.serialization.json.*
  *   [Dynamic Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking) runs
  *   concurrently with Personalization. Dynamic Re-Ranking isn't applied when `distinct` > 1, even
  *   if `allowReRankingOnPersonalization` is `true`.
+ * @param disableNeuralSearch Whether to disable NeuralSearch for this search.
  * @param facetQuery Text to search inside the facet's values.
  * @param maxFacetHits Maximum number of facet values to return when
  *   [searching for facet values](https://www.algolia.com/doc/guides/managing-results/refine-results/faceting/#search-for-facet-values).
@@ -696,6 +697,9 @@ public data class SearchForFacets(
    */
   @SerialName(value = "allowReRankingOnPersonalization")
   val allowReRankingOnPersonalization: Boolean? = null,
+
+  /** Whether to disable NeuralSearch for this search. */
+  @SerialName(value = "disableNeuralSearch") val disableNeuralSearch: Boolean? = null,
 
   /** Text to search inside the facet's values. */
   @SerialName(value = "facetQuery") val facetQuery: String? = null,

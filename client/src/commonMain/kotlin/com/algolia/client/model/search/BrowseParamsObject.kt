@@ -252,6 +252,7 @@ import kotlinx.serialization.json.*
  *   [Dynamic Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking) runs
  *   concurrently with Personalization. Dynamic Re-Ranking isn't applied when `distinct` > 1, even
  *   if `allowReRankingOnPersonalization` is `true`.
+ * @param disableNeuralSearch Whether to disable NeuralSearch for this search.
  * @param cursor Cursor to get the next page of the response. The parameter must match the value
  *   returned in the response of a previous request. The last page of the response does not return a
  *   `cursor` attribute.
@@ -682,6 +683,9 @@ public data class BrowseParamsObject(
    */
   @SerialName(value = "allowReRankingOnPersonalization")
   val allowReRankingOnPersonalization: Boolean? = null,
+
+  /** Whether to disable NeuralSearch for this search. */
+  @SerialName(value = "disableNeuralSearch") val disableNeuralSearch: Boolean? = null,
 
   /**
    * Cursor to get the next page of the response. The parameter must match the value returned in the

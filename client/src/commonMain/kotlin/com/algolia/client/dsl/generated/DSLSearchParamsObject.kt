@@ -92,6 +92,7 @@ public class DSLSearchParamsObject internal constructor() {
   public var enableReRanking: Boolean? = null
   public var reRankingApplyFilter: ReRankingApplyFilter? = null
   public var allowReRankingOnPersonalization: Boolean? = null
+  public var disableNeuralSearch: Boolean? = null
 
   internal constructor(source: SearchParamsObject) : this() {
     this.query = source.query
@@ -169,6 +170,7 @@ public class DSLSearchParamsObject internal constructor() {
     this.enableReRanking = source.enableReRanking
     this.reRankingApplyFilter = source.reRankingApplyFilter
     this.allowReRankingOnPersonalization = source.allowReRankingOnPersonalization
+    this.disableNeuralSearch = source.disableNeuralSearch
   }
 
   private var filtersWrite: FilterWrite<String, Filter>? = null
@@ -346,5 +348,6 @@ public class DSLSearchParamsObject internal constructor() {
       enableReRanking = enableReRanking,
       reRankingApplyFilter = reRankingApplyFilter,
       allowReRankingOnPersonalization = allowReRankingOnPersonalization,
+      disableNeuralSearch = disableNeuralSearch,
     )
 }

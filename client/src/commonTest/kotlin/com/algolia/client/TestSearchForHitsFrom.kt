@@ -13,6 +13,7 @@ class TestSearchForHitsFrom {
         attributeCriteriaComputedBy = AttributeCriteriaComputedBy.Sum,
         reRankingApplyFilter = null,
         allowReRankingOnPersonalization = true,
+        disableNeuralSearch = true,
       )
 
     val searchForHits = SearchForHits.from(searchParamsObject, "index_name")
@@ -21,5 +22,6 @@ class TestSearchForHitsFrom {
     assertEquals("query", searchForHits.query)
     assertEquals(AttributeCriteriaComputedBy.Sum, searchForHits.attributeCriteriaComputedBy)
     assertEquals(true, searchForHits.allowReRankingOnPersonalization)
+    assertEquals(true, searchForHits.disableNeuralSearch)
   }
 }

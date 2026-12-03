@@ -92,6 +92,7 @@ public class DSLBrowseParamsObject internal constructor() {
   public var enableReRanking: Boolean? = null
   public var reRankingApplyFilter: ReRankingApplyFilter? = null
   public var allowReRankingOnPersonalization: Boolean? = null
+  public var disableNeuralSearch: Boolean? = null
   public var cursor: String? = null
 
   internal constructor(source: BrowseParamsObject) : this() {
@@ -170,6 +171,7 @@ public class DSLBrowseParamsObject internal constructor() {
     this.enableReRanking = source.enableReRanking
     this.reRankingApplyFilter = source.reRankingApplyFilter
     this.allowReRankingOnPersonalization = source.allowReRankingOnPersonalization
+    this.disableNeuralSearch = source.disableNeuralSearch
     this.cursor = source.cursor
   }
 
@@ -348,6 +350,7 @@ public class DSLBrowseParamsObject internal constructor() {
       enableReRanking = enableReRanking,
       reRankingApplyFilter = reRankingApplyFilter,
       allowReRankingOnPersonalization = allowReRankingOnPersonalization,
+      disableNeuralSearch = disableNeuralSearch,
       cursor = cursor,
     )
 }
