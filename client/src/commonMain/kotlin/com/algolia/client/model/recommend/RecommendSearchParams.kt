@@ -94,11 +94,13 @@ import kotlinx.serialization.json.*
  *   [faceting](https://www.algolia.com/doc/guides/managing-results/refine-results/faceting). Facets
  *   are attributes that let you categorize search results. They can be used for filtering search
  *   results. By default, no attribute is used for faceting. Attribute names are case-sensitive.
- *   **Modifiers** - `filterOnly(\"ATTRIBUTE\")`. Allows the attribute to be used as a filter but
- *   doesn't evaluate the facet values. - `searchable(\"ATTRIBUTE\")`. Allows searching for facet
- *   values. - `afterDistinct(\"ATTRIBUTE\")`. Evaluates the facet count _after_ deduplication with
- *   `distinct`. This ensures accurate facet counts. You can apply this modifier to searchable
- *   facets: `afterDistinct(searchable(ATTRIBUTE))`.
+ *   Without a modifier, an attribute works for both filtering and faceting. **Modifiers** -
+ *   `filterOnly(\"ATTRIBUTE\")`. Allows filtering only: facet values and counts aren't returned.
+ *   Use it for attributes you don't display, such as a user ID. It also reduces the index size.
+ *   Can't be combined with `searchable`. - `searchable(\"ATTRIBUTE\")`. Allows searching for facet
+ *   values. Can't be combined with `filterOnly`. - `afterDistinct(\"ATTRIBUTE\")`. Evaluates the
+ *   facet count _after_ deduplication with `distinct`. This ensures accurate facet counts. You can
+ *   apply this modifier to searchable facets: `afterDistinct(searchable(ATTRIBUTE))`.
  * @param replicas Creates
  *   [replica indices](https://www.algolia.com/doc/guides/managing-results/refine-results/sorting/in-depth/replicas).
  *   Replicas are copies of a primary index with the same records but different settings, synonyms,
@@ -500,11 +502,13 @@ public data class RecommendSearchParams(
    * [faceting](https://www.algolia.com/doc/guides/managing-results/refine-results/faceting). Facets
    * are attributes that let you categorize search results. They can be used for filtering search
    * results. By default, no attribute is used for faceting. Attribute names are case-sensitive.
-   * **Modifiers** - `filterOnly(\"ATTRIBUTE\")`. Allows the attribute to be used as a filter but
-   * doesn't evaluate the facet values. - `searchable(\"ATTRIBUTE\")`. Allows searching for facet
-   * values. - `afterDistinct(\"ATTRIBUTE\")`. Evaluates the facet count _after_ deduplication with
-   * `distinct`. This ensures accurate facet counts. You can apply this modifier to searchable
-   * facets: `afterDistinct(searchable(ATTRIBUTE))`.
+   * Without a modifier, an attribute works for both filtering and faceting. **Modifiers** -
+   * `filterOnly(\"ATTRIBUTE\")`. Allows filtering only: facet values and counts aren't returned.
+   * Use it for attributes you don't display, such as a user ID. It also reduces the index size.
+   * Can't be combined with `searchable`. - `searchable(\"ATTRIBUTE\")`. Allows searching for facet
+   * values. Can't be combined with `filterOnly`. - `afterDistinct(\"ATTRIBUTE\")`. Evaluates the
+   * facet count _after_ deduplication with `distinct`. This ensures accurate facet counts. You can
+   * apply this modifier to searchable facets: `afterDistinct(searchable(ATTRIBUTE))`.
    */
   @SerialName(value = "attributesForFaceting") val attributesForFaceting: List<String>? = null,
 
