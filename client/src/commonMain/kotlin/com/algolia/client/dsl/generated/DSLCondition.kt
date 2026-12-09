@@ -21,6 +21,7 @@ public class DSLCondition internal constructor() {
   public var alternatives: Boolean? = null
   public var context: String? = null
   public var filters: String? = null
+  public var excludeContexts: List<String>? = null
 
   internal constructor(source: Condition) : this() {
     this.pattern = source.pattern
@@ -28,6 +29,7 @@ public class DSLCondition internal constructor() {
     this.alternatives = source.alternatives
     this.context = source.context
     this.filters = source.filters
+    this.excludeContexts = source.excludeContexts
   }
 
   private var filtersWrite: FilterWrite<String, Filter>? = null
@@ -51,5 +53,6 @@ public class DSLCondition internal constructor() {
       alternatives = alternatives,
       context = context,
       filters = filters,
+      excludeContexts = excludeContexts,
     )
 }

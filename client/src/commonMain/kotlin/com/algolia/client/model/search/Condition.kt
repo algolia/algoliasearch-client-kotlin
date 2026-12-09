@@ -25,6 +25,9 @@ import kotlinx.serialization.json.*
  *   so that the rule is triggered, when the specific filter is selected. You can use `filters` on
  *   its own or combine it with the `pattern` parameter. You can't combine multiple filters with
  *   `OR` and you can't use numeric filters.
+ * @param excludeContexts Rule contexts that stop the condition from matching. If the search's
+ *   `ruleContexts` include one of these values, the condition doesn't match, even if `context`
+ *   matches. Requires `context`.
  */
 @Serializable
 public data class Condition(
@@ -56,4 +59,10 @@ public data class Condition(
    * can't use numeric filters.
    */
   @SerialName(value = "filters") val filters: String? = null,
+
+  /**
+   * Rule contexts that stop the condition from matching. If the search's `ruleContexts` include one
+   * of these values, the condition doesn't match, even if `context` matches. Requires `context`.
+   */
+  @SerialName(value = "excludeContexts") val excludeContexts: List<String>? = null,
 ) {}
