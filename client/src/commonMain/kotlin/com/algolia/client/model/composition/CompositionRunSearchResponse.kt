@@ -15,6 +15,9 @@ import kotlinx.serialization.json.*
  *
  * @param objectID The objectID of the composition which generated this result set.
  * @param appliedRules
+ * @param nbInnerQueries Number of inner queries from the composition run that contributed to
+ *   billing. It is not the direct amount of search requests billed but is used to calculate that
+ *   value.
  */
 @Serializable(CompositionRunSearchResponseSerializer::class)
 public data class CompositionRunSearchResponse(
@@ -22,6 +25,12 @@ public data class CompositionRunSearchResponse(
   /** The objectID of the composition which generated this result set. */
   val objectID: String,
   val appliedRules: List<CompositionRunAppliedRules>? = null,
+
+  /**
+   * Number of inner queries from the composition run that contributed to billing. It is not the
+   * direct amount of search requests billed but is used to calculate that value.
+   */
+  val nbInnerQueries: Int? = null,
   val additionalProperties: Map<String, JsonElement>? = null,
 ) {}
 
@@ -31,6 +40,7 @@ internal object CompositionRunSearchResponseSerializer : KSerializer<Composition
     buildClassSerialDescriptor("CompositionRunSearchResponse") {
       element<String>("objectID")
       element<List<CompositionRunAppliedRules>>("appliedRules", isOptional = true)
+      element<Int>("nbInnerQueries", isOptional = true)
     }
 
   override fun deserialize(decoder: Decoder): CompositionRunSearchResponse {
@@ -39,6 +49,7 @@ internal object CompositionRunSearchResponseSerializer : KSerializer<Composition
     return CompositionRunSearchResponse(
       objectID = tree.getValue("objectID").let { input.json.decodeFromJsonElement(it) },
       appliedRules = tree["appliedRules"]?.let { input.json.decodeFromJsonElement(it) },
+      nbInnerQueries = tree["nbInnerQueries"]?.let { input.json.decodeFromJsonElement(it) },
       additionalProperties = tree.filterKeys { it !in descriptor.elementNames },
     )
   }
@@ -48,6 +59,7 @@ internal object CompositionRunSearchResponseSerializer : KSerializer<Composition
     val json = buildJsonObject {
       put("objectID", output.json.encodeToJsonElement(value.objectID))
       value.appliedRules?.let { put("appliedRules", output.json.encodeToJsonElement(it)) }
+      value.nbInnerQueries?.let { put("nbInnerQueries", output.json.encodeToJsonElement(it)) }
       value.additionalProperties?.onEach { (key, element) -> put(key, element) }
     }
     (encoder as JsonEncoder).encodeJsonElement(json)

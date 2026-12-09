@@ -22,6 +22,7 @@ import kotlinx.serialization.json.*
  *   \"sortBy\" parameter, the platform looks up the corresponding index in this mapping and uses it
  *   to execute the query. The main targeted index is replaced with the sorting strategy index it is
  *   mapped to. Up to 20 sorting strategies can be defined.
+ * @param metadata
  */
 @Serializable
 public data class Composition(
@@ -47,4 +48,5 @@ public data class Composition(
    * sorting strategies can be defined.
    */
   @SerialName(value = "sortingStrategy") val sortingStrategy: Map<kotlin.String, String>? = null,
+  @SerialName(value = "_metadata") val metadata: CompositionMetadata? = null,
 ) : BatchCompositionAction {}
