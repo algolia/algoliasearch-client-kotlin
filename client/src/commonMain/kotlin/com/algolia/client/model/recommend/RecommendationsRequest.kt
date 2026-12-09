@@ -19,6 +19,7 @@ import kotlinx.serialization.json.*
  * Implementations:
  * - [BoughtTogetherQuery]
  * - [LookingSimilarQuery]
+ * - [RecommendedForYouQuery]
  * - [RelatedQuery]
  * - [TrendingFacetsQuery]
  * - [TrendingItemsQuery]
@@ -28,6 +29,11 @@ public sealed interface RecommendationsRequest {
   @Serializable
   @JvmInline
   public value class TrendingFacetsQueryValue(public val value: TrendingFacetsQuery) :
+    RecommendationsRequest
+
+  @Serializable
+  @JvmInline
+  public value class RecommendedForYouQueryValue(public val value: RecommendedForYouQuery) :
     RecommendationsRequest
 
   @Serializable
@@ -54,6 +60,9 @@ public sealed interface RecommendationsRequest {
     public fun of(value: TrendingFacetsQuery): RecommendationsRequest =
       TrendingFacetsQueryValue(value)
 
+    public fun of(value: RecommendedForYouQuery): RecommendationsRequest =
+      RecommendedForYouQueryValue(value)
+
     public fun of(value: BoughtTogetherQuery): RecommendationsRequest =
       BoughtTogetherQueryValue(value)
 
@@ -74,6 +83,8 @@ internal class RecommendationsRequestSerializer :
   ): DeserializationStrategy<RecommendationsRequest> {
     return when {
       element is JsonObject && element.containsKey("facetName") -> TrendingFacetsQuery.serializer()
+      element is JsonObject && element.containsKey("queryParameters") ->
+        RecommendedForYouQuery.serializer()
       element is JsonObject -> BoughtTogetherQuery.serializer()
       element is JsonObject -> RelatedQuery.serializer()
       element is JsonObject -> TrendingItemsQuery.serializer()
