@@ -21,4 +21,4 @@ public data class VertexAIProviderInput(
   @SerialName(value = "project") val project: String? = null,
   @SerialName(value = "location") val location: String? = null,
   @SerialName(value = "serviceAccountKey") val serviceAccountKey: GoogleServiceAccountKey? = null,
-) : InputUnion, InputUnionProviderAuthenticationResponse, ProviderInputNullable {}
+) : InputUnion, InputUnionProviderAuthenticationResponse, ProviderInput {}

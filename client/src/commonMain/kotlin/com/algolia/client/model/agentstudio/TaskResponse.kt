@@ -11,6 +11,16 @@ import kotlinx.serialization.json.*
  * Response body for a completed task run.
  *
  * @param output
+ * @param probabilities Only for a decision task: the probability behind each output field. A number
+ *   for a boolean field, and one number per option for a choice field.
  */
 @Serializable
-public data class TaskResponse(@SerialName(value = "output") val output: JsonObject) {}
+public data class TaskResponse(
+  @SerialName(value = "output") val output: JsonObject,
+
+  /**
+   * Only for a decision task: the probability behind each output field. A number for a boolean
+   * field, and one number per option for a choice field.
+   */
+  @SerialName(value = "probabilities") val probabilities: JsonObject? = null,
+) {}

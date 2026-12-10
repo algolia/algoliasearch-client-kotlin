@@ -14,7 +14,7 @@ import kotlinx.serialization.encoding.*
 import kotlinx.serialization.json.*
 
 /**
- * ProviderInputNullable
+ * ProviderInput
  *
  * Implementations:
  * - [AnthropicProviderInput]
@@ -26,80 +26,71 @@ import kotlinx.serialization.json.*
  * - [VertexAIProviderInput]
  * - [XAIProviderInput]
  */
-@Serializable(ProviderInputNullableSerializer::class)
-public sealed interface ProviderInputNullable {
+@Serializable(ProviderInputSerializer::class)
+public sealed interface ProviderInput {
   @Serializable
   @JvmInline
   public value class AzureOpenAIProviderInputValue(public val value: AzureOpenAIProviderInput) :
-    ProviderInputNullable
+    ProviderInput
 
   @Serializable
   @JvmInline
   public value class OpenAICompatibleProviderInputValue(
     public val value: OpenAICompatibleProviderInput
-  ) : ProviderInputNullable
+  ) : ProviderInput
 
   @Serializable
   @JvmInline
-  public value class OpenAIProviderInputValue(public val value: OpenAIProviderInput) :
-    ProviderInputNullable
+  public value class OpenAIProviderInputValue(public val value: OpenAIProviderInput) : ProviderInput
 
   @Serializable
   @JvmInline
-  public value class BaseProviderInputValue(public val value: BaseProviderInput) :
-    ProviderInputNullable
+  public value class BaseProviderInputValue(public val value: BaseProviderInput) : ProviderInput
 
   @Serializable
   @JvmInline
   public value class AnthropicProviderInputValue(public val value: AnthropicProviderInput) :
-    ProviderInputNullable
+    ProviderInput
 
   @Serializable
   @JvmInline
-  public value class XAIProviderInputValue(public val value: XAIProviderInput) :
-    ProviderInputNullable
+  public value class XAIProviderInputValue(public val value: XAIProviderInput) : ProviderInput
 
   @Serializable
   @JvmInline
   public value class MistralProviderInputValue(public val value: MistralProviderInput) :
-    ProviderInputNullable
+    ProviderInput
 
   @Serializable
   @JvmInline
   public value class VertexAIProviderInputValue(public val value: VertexAIProviderInput) :
-    ProviderInputNullable
+    ProviderInput
 
   public companion object {
 
-    public fun of(value: AzureOpenAIProviderInput): ProviderInputNullable =
+    public fun of(value: AzureOpenAIProviderInput): ProviderInput =
       AzureOpenAIProviderInputValue(value)
 
-    public fun of(value: OpenAICompatibleProviderInput): ProviderInputNullable =
+    public fun of(value: OpenAICompatibleProviderInput): ProviderInput =
       OpenAICompatibleProviderInputValue(value)
 
-    public fun of(value: OpenAIProviderInput): ProviderInputNullable =
-      OpenAIProviderInputValue(value)
+    public fun of(value: OpenAIProviderInput): ProviderInput = OpenAIProviderInputValue(value)
 
-    public fun of(value: BaseProviderInput): ProviderInputNullable = BaseProviderInputValue(value)
+    public fun of(value: BaseProviderInput): ProviderInput = BaseProviderInputValue(value)
 
-    public fun of(value: AnthropicProviderInput): ProviderInputNullable =
-      AnthropicProviderInputValue(value)
+    public fun of(value: AnthropicProviderInput): ProviderInput = AnthropicProviderInputValue(value)
 
-    public fun of(value: XAIProviderInput): ProviderInputNullable = XAIProviderInputValue(value)
+    public fun of(value: XAIProviderInput): ProviderInput = XAIProviderInputValue(value)
 
-    public fun of(value: MistralProviderInput): ProviderInputNullable =
-      MistralProviderInputValue(value)
+    public fun of(value: MistralProviderInput): ProviderInput = MistralProviderInputValue(value)
 
-    public fun of(value: VertexAIProviderInput): ProviderInputNullable =
-      VertexAIProviderInputValue(value)
+    public fun of(value: VertexAIProviderInput): ProviderInput = VertexAIProviderInputValue(value)
   }
 }
 
-internal class ProviderInputNullableSerializer :
-  JsonContentPolymorphicSerializer<ProviderInputNullable>(ProviderInputNullable::class) {
-  override fun selectDeserializer(
-    element: JsonElement
-  ): DeserializationStrategy<ProviderInputNullable> {
+internal class ProviderInputSerializer :
+  JsonContentPolymorphicSerializer<ProviderInput>(ProviderInput::class) {
+  override fun selectDeserializer(element: JsonElement): DeserializationStrategy<ProviderInput> {
     return when {
       element is JsonObject &&
         element.containsKey("azureDeployment") &&

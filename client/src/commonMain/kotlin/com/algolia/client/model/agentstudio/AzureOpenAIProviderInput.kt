@@ -25,4 +25,4 @@ public data class AzureOpenAIProviderInput(
   @SerialName(value = "azureDeployment") val azureDeployment: String,
   @SerialName(value = "apiMode") val apiMode: ApiModeEnum? = null,
   @SerialName(value = "apiVersion") val apiVersion: String? = null,
-) : InputUnion, InputUnionProviderAuthenticationResponse, ProviderInputNullable {}
+) : InputUnion, InputUnionProviderAuthenticationResponse, ProviderInput {}

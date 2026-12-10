@@ -19,6 +19,7 @@ import kotlinx.serialization.json.*
  * @param distinct
  * @param facets
  * @param custom
+ * @param filters
  */
 @Serializable
 public data class IndexSearchParameters(
@@ -30,4 +31,5 @@ public data class IndexSearchParameters(
   @SerialName(value = "distinct") val distinct: BooleanParam? = null,
   @SerialName(value = "facets") val facets: FacetsParam? = null,
   @SerialName(value = "custom") val custom: JsonObject? = null,
+  @SerialName(value = "filters") val filters: FiltersParam? = null,
 ) {}

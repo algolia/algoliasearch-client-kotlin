@@ -25,4 +25,4 @@ public data class AnthropicProviderInput(
    * anthropic-workspace-id header on every request.
    */
   @SerialName(value = "workspaceId") val workspaceId: String? = null,
-) : InputUnion, InputUnionProviderAuthenticationResponse, ProviderInputNullable {}
+) : InputUnion, InputUnionProviderAuthenticationResponse, ProviderInput {}
