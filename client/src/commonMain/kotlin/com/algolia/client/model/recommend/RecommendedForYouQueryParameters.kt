@@ -44,6 +44,11 @@ import kotlinx.serialization.json.*
  *   [click and conversion events](https://www.algolia.com/doc/guides/sending-events/getting-started).
  * @param analyticsTags Tags to apply to the query for
  *   [segmenting analytics data](https://www.algolia.com/doc/guides/search-analytics/guides/segments).
+ * @param enableRules Whether to enable rules.
+ * @param ruleContexts Assigns a rule context to the search query.
+ *   [Rule contexts](https://www.algolia.com/doc/guides/managing-results/rules/rules-overview/how-to/customize-search-results-by-platform/#assign-context)
+ *   are strings that you can use to trigger matching rules.
+ * @param getRankingInfo Whether the search response should include detailed ranking information.
  */
 @Serializable
 public data class RecommendedForYouQueryParameters(
@@ -102,4 +107,17 @@ public data class RecommendedForYouQueryParameters(
    * [segmenting analytics data](https://www.algolia.com/doc/guides/search-analytics/guides/segments).
    */
   @SerialName(value = "analyticsTags") val analyticsTags: List<String>? = null,
+
+  /** Whether to enable rules. */
+  @SerialName(value = "enableRules") val enableRules: Boolean? = null,
+
+  /**
+   * Assigns a rule context to the search query.
+   * [Rule contexts](https://www.algolia.com/doc/guides/managing-results/rules/rules-overview/how-to/customize-search-results-by-platform/#assign-context)
+   * are strings that you can use to trigger matching rules.
+   */
+  @SerialName(value = "ruleContexts") val ruleContexts: List<String>? = null,
+
+  /** Whether the search response should include detailed ranking information. */
+  @SerialName(value = "getRankingInfo") val getRankingInfo: Boolean? = null,
 ) {}
