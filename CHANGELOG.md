@@ -1,3 +1,7 @@
+## [3.57.0](https://github.com/algolia/algoliasearch-client-kotlin/compare/3.56.0...3.57.0)
+
+- [78311699d2](https://github.com/algolia/api-clients-automation/commit/78311699d2) feat(specs): allow rules and getRankingInfo in recommended-for-you ([#7531](https://github.com/algolia/api-clients-automation/pull/7531)) by [@raed667](https://github.com/raed667/)
+
 ## [3.56.0](https://github.com/algolia/algoliasearch-client-kotlin/compare/3.55.1...3.56.0)
 
 BREAKING CHANGES: this minor version includes breaking changes (Kotlin Multiplatform targets). Following the Kotlin compiler bump from 2.4.21 to 2.5.0, the client no longer supports the `macosX64()` multiplatform target (Intel macOS), and the `macosx64` artifact is not published anymore. This could break builds that declare a `macosX64()` target and depend on this client. If you need Intel macOS, stay on the previous version (3.55.1); otherwise, use `macosArm64()`. The remaining Apple targets are `iosX64()`, `iosArm64()`, `iosSimulatorArm64()` and `macosArm64()`, plus `jvm`.
