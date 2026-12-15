@@ -13,7 +13,7 @@ import kotlinx.serialization.json.*
 /**
  * SearchResponse
  *
- * @param results Search results.
+ * @param results Search result sets or provider payloads, in feed order.
  * @param compositions
  * @param errors Non-critical errors encountered while processing the request that may have affected
  *   the returned results (for example, an external provider failure that fell back to another
@@ -22,8 +22,8 @@ import kotlinx.serialization.json.*
 @Serializable(SearchResponseSerializer::class)
 public data class SearchResponse(
 
-  /** Search results. */
-  val results: List<SearchResultsItem>,
+  /** Search result sets or provider payloads, in feed order. */
+  val results: List<FeedResult>,
   val compositions: CompositionsSearchResponse? = null,
 
   /**
@@ -39,7 +39,7 @@ internal object SearchResponseSerializer : KSerializer<SearchResponse> {
 
   override val descriptor: SerialDescriptor =
     buildClassSerialDescriptor("SearchResponse") {
-      element<List<SearchResultsItem>>("results")
+      element<List<FeedResult>>("results")
       element<CompositionsSearchResponse>("compositions", isOptional = true)
       element<List<ProcessingError>>("errors", isOptional = true)
     }

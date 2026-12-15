@@ -182,4 +182,4 @@ public data class SearchResultsItem(
 
   /** The ID of the feed. */
   @SerialName(value = "feedID") val feedID: String? = null,
-) {}
+) : FeedResult {}

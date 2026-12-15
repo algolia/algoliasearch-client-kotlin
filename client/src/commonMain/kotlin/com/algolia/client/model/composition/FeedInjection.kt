@@ -13,4 +13,5 @@ import kotlinx.serialization.json.*
  * @param injection
  */
 @Serializable
-public data class FeedInjection(@SerialName(value = "injection") val injection: Injection) {}
+public data class FeedInjection(@SerialName(value = "injection") val injection: Injection) :
+  InnerFeedID {}

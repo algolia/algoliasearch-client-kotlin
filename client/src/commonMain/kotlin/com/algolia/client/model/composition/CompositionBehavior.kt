@@ -14,11 +14,12 @@ import kotlinx.serialization.encoding.*
 import kotlinx.serialization.json.*
 
 /**
- * An object containing either an `injection` or `multifeed` behavior schema, but not both.
+ * An object containing exactly one `injection`, `multifeed`, or `passthrough` behavior schema.
  *
  * Implementations:
  * - [CompositionInjectionBehavior]
  * - [CompositionMultifeedBehavior]
+ * - [CompositionPassthroughBehavior]
  */
 @Serializable(CompositionBehaviorSerializer::class)
 public sealed interface CompositionBehavior {
@@ -34,6 +35,12 @@ public sealed interface CompositionBehavior {
     public val value: CompositionMultifeedBehavior
   ) : CompositionBehavior
 
+  @Serializable
+  @JvmInline
+  public value class CompositionPassthroughBehaviorValue(
+    public val value: CompositionPassthroughBehavior
+  ) : CompositionBehavior
+
   public companion object {
 
     public fun of(value: CompositionInjectionBehavior): CompositionBehavior =
@@ -41,6 +48,9 @@ public sealed interface CompositionBehavior {
 
     public fun of(value: CompositionMultifeedBehavior): CompositionBehavior =
       CompositionMultifeedBehaviorValue(value)
+
+    public fun of(value: CompositionPassthroughBehavior): CompositionBehavior =
+      CompositionPassthroughBehaviorValue(value)
   }
 }
 
@@ -54,6 +64,8 @@ internal class CompositionBehaviorSerializer :
         CompositionInjectionBehavior.serializer()
       element is JsonObject && element.containsKey("multifeed") ->
         CompositionMultifeedBehavior.serializer()
+      element is JsonObject && element.containsKey("passthrough") ->
+        CompositionPassthroughBehavior.serializer()
       else -> throw AlgoliaClientException("Failed to deserialize json element: $element")
     }
   }
