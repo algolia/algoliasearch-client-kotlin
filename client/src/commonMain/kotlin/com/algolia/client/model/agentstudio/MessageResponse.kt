@@ -27,6 +27,7 @@ import kotlinx.serialization.json.*
  * @param events
  * @param guardrail
  * @param metadata
+ * @param promptShortcut
  */
 @Serializable
 public data class MessageResponse(
@@ -47,4 +48,5 @@ public data class MessageResponse(
   @SerialName(value = "events") val events: List<MessageEvent>? = null,
   @SerialName(value = "guardrail") val guardrail: GuardrailOutcome? = null,
   @SerialName(value = "metadata") val metadata: JsonObject? = null,
+  @SerialName(value = "promptShortcut") val promptShortcut: PromptShortcutResponse? = null,
 ) {}

@@ -1411,6 +1411,7 @@ public class AgentStudioClient(
    * @param startDate Filter conversations created after this date (format: YYYY-MM-DD).
    * @param endDate Filter conversations created before this date (format: YYYY-MM-DD).
    * @param ephemeral Filter by ephemeral (not retained) conversations; omit to include both.
+   * @param xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token.
    * @param requestOptions additional request configuration.
    */
   public suspend fun exportConversations(
@@ -1418,6 +1419,7 @@ public class AgentStudioClient(
     startDate: String? = null,
     endDate: String? = null,
     ephemeral: Boolean? = null,
+    xAlgoliaSecureUserToken: String? = null,
     requestOptions: RequestOptions? = null,
   ): List<ConversationFullResponse> {
     return requester.execute(
@@ -1427,6 +1429,7 @@ public class AgentStudioClient(
           startDate = startDate,
           endDate = endDate,
           ephemeral = ephemeral,
+          xAlgoliaSecureUserToken = xAlgoliaSecureUserToken,
         ),
       requestOptions = requestOptions,
     )
@@ -1444,6 +1447,7 @@ public class AgentStudioClient(
    * @param startDate Filter conversations created after this date (format: YYYY-MM-DD).
    * @param endDate Filter conversations created before this date (format: YYYY-MM-DD).
    * @param ephemeral Filter by ephemeral (not retained) conversations; omit to include both.
+   * @param xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token.
    * @param requestOptions additional request configuration.
    */
   public suspend fun exportConversationsWithHTTPInfo(
@@ -1451,6 +1455,7 @@ public class AgentStudioClient(
     startDate: String? = null,
     endDate: String? = null,
     ephemeral: Boolean? = null,
+    xAlgoliaSecureUserToken: String? = null,
     requestOptions: RequestOptions? = null,
   ): AlgoliaHttpResponse<List<ConversationFullResponse>> {
     return requester.executeWithHttpInfo(
@@ -1460,6 +1465,7 @@ public class AgentStudioClient(
           startDate = startDate,
           endDate = endDate,
           ephemeral = ephemeral,
+          xAlgoliaSecureUserToken = xAlgoliaSecureUserToken,
         ),
       requestOptions = requestOptions,
     )
@@ -1470,6 +1476,7 @@ public class AgentStudioClient(
     startDate: String?,
     endDate: String?,
     ephemeral: Boolean?,
+    xAlgoliaSecureUserToken: String?,
   ): RequestConfig {
     require(agentId.isNotBlank()) {
       "Parameter `agentId` is required when calling `exportConversations`."
@@ -1479,6 +1486,10 @@ public class AgentStudioClient(
       path =
         "/agent-studio".split("/").filter { it.isNotBlank() } +
           listOf("1", "agents", "$agentId", "conversations", "export"),
+      headers =
+        buildMap {
+          xAlgoliaSecureUserToken?.let { header -> put("X-Algolia-Secure-User-Token", header) }
+        },
       query =
         buildMap {
           startDate?.let { put("startDate", it) }
